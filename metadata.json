@@ -1,0 +1,7 @@
+{
+  "name": "SDR Trainer Pro",
+  "description": "A professional SDR training simulator with Chat and Call modes, powered by Gemini.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

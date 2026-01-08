@@ -1,0 +1,80 @@
+
+<div class="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-4 relative">
+  
+  <!-- Background Decoration -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-20 -left-20 w-96 h-96 bg-blue-900/20 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 right-0 w-80 h-80 bg-green-900/10 rounded-full blur-3xl"></div>
+  </div>
+
+  @if (mode() === 'home') {
+    <div class="max-w-2xl w-full text-center space-y-8 z-10 animate-fade-in-up">
+      <div class="space-y-4">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 shadow-xl mb-4">
+          <span class="material-icons-outlined text-3xl text-white">psychology</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight">
+          SDR Trainer <span class="text-blue-500">Pro</span>
+        </h1>
+        <p class="text-slate-400 text-lg md:text-xl max-w-lg mx-auto leading-relaxed">
+          Simulador Profissional de Leads para Vendas Consultivas no Mercado Financeiro (Trading & High Ticket).
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 w-full max-w-lg mx-auto">
+        <button 
+          (click)="startSession('chat')"
+          class="group relative overflow-hidden bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-blue-500/50 p-6 rounded-xl transition-all duration-300 text-left"
+        >
+          <div class="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <span class="material-icons-outlined text-3xl text-blue-400 mb-3 block group-hover:scale-110 transition-transform origin-left">chat</span>
+          <h3 class="text-xl font-semibold text-white mb-1">Modo Chat</h3>
+          <p class="text-sm text-slate-400">Estilo WhatsApp. Treine cadência, copy e objeções de texto.</p>
+        </button>
+
+        <button 
+          (click)="startSession('call')"
+          class="group relative overflow-hidden bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-green-500/50 p-6 rounded-xl transition-all duration-300 text-left"
+        >
+          <div class="absolute inset-0 bg-gradient-to-r from-green-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <span class="material-icons-outlined text-3xl text-green-400 mb-3 block group-hover:scale-110 transition-transform origin-left">phone_in_talk</span>
+          <h3 class="text-xl font-semibold text-white mb-1">Modo Call</h3>
+          <p class="text-sm text-slate-400">Voz em tempo real. Teste controle emocional e pitch falado.</p>
+        </button>
+      </div>
+
+      <div class="pt-8 flex justify-center gap-4 text-xs text-slate-500 uppercase tracking-widest">
+        <div class="flex items-center gap-1">
+          <span class="material-icons-outlined text-sm">bolt</span>
+          Powered by Gemini 2.5
+        </div>
+        <div class="flex items-center gap-1">
+          <span class="material-icons-outlined text-sm">mic</span>
+          Voice Intelligence
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (mode() === 'chat') {
+    <div class="w-full h-[90vh] z-10">
+      <app-chat-interface 
+        [isLoading]="isLoading"
+        [initialMessages]="messages()"
+        (onSendMessage)="handleUserTextMessage($event)"
+        (finish)="reset()"
+      ></app-chat-interface>
+    </div>
+  }
+
+  @if (mode() === 'call') {
+    <div class="w-full h-full md:h-auto md:max-w-md z-10">
+      <app-call-interface 
+        (endCall)="reset()"
+        (onAudioCaptured)="handleUserAudio($event, callRef)"
+        #callRef
+      ></app-call-interface>
+    </div>
+  }
+
+</div>
